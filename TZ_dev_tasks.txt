@@ -1,0 +1,237 @@
+РАБОЧЕЕ ТЕХНИЧЕСКОЕ ЗАДАНИЕ ДЛЯ РАЗРАБОТКИ
+Проект: Персональный сайт художника
+Роль автора: Lead Developer / System Analyst
+Версия: 1.0 (final, готово к разработке)
+
+==================================================
+EPIC A. ХОСТИНГ И DNS
+==================================================
+
+A1. Cloudflare Pages — деплой
+- Создать проект Cloudflare Pages.
+- Подключить репозиторий.
+- Publish directory: site/.
+
+Acceptance Criteria:
+- Пуш в main обновляет сайт.
+- Временный URL Pages доступен публично.
+
+A2. DNS
+- Перенести DNS домена на Cloudflare.
+- Подключить кастомный домен к Pages.
+- Включить HTTPS и редирект http→https.
+
+AC:
+- Домен открывается по HTTPS.
+- Нет mixed content.
+
+==================================================
+EPIC B. ЛОКАЛИЗАЦИЯ И МАРШРУТИЗАЦИЯ
+==================================================
+
+B1. Структура URL
+- /ru/ и /en/ — полные деревья страниц.
+- Навигация внутри локали.
+
+AC:
+- Нет смешанных ссылок между языками.
+
+B2. Редирект с корня
+- / определяет язык:
+  - если localStorage.lang есть → он;
+  - иначе → /ru/.
+
+AC:
+- Первый визит → /ru/.
+- Сохранённый выбор уважается.
+
+B3. Переключатель языка
+- Переключатель RU/EN в header.
+- Сохраняет выбор в localStorage.
+- Переходит на эквивалентную страницу.
+
+AC:
+- Работает на всех страницах.
+
+B4. Stub EN
+- Если EN-версия отсутствует:
+  - показывается stub "Translation in progress".
+  - ссылка на EN Projects или Home.
+
+AC:
+- Нет 404 при переключении.
+
+==================================================
+EPIC C. ДАННЫЕ И МОДЕЛИ
+==================================================
+
+C1. Проекты
+Файлы:
+- assets/data/projects.ru.json
+- assets/data/projects.en.json
+
+Поля:
+- slug (latin, stable)
+- title
+- year
+- coverThumb
+- coverFull
+- short (optional)
+
+AC:
+- Сортировка year desc.
+- URL стабильны.
+
+C2. Home images
+Файл:
+- assets/data/home-images.json
+
+Поля:
+- thumb
+- full
+- projectUrlRu
+- projectUrlEn
+- altRu
+- altEn
+
+AC:
+- Используется для Home.
+- Рандомизация на клиенте.
+
+==================================================
+EPIC D. СТРАНИЦЫ MVP
+==================================================
+
+D1. Layout
+- Header: nav + language.
+- Footer: copyright + legal.
+
+D2. Home
+- 9 рандомных изображений.
+- Grid 3x3.
+- Клик → проект.
+
+D3. Projects list
+- Карточки: cover, title, year.
+- Данные из JSON.
+
+D4. Project page
+- Title, year, description.
+- Галерея.
+- Optional video.
+- Back link.
+
+D5. Exhibitions
+Файл:
+- assets/data/exhibitions.{lang}.json
+
+Поля:
+- title
+- place
+- year
+- url?
+
+D6. Statement
+- Статическая страница.
+
+D7. CV
+- HTML версия.
+- PDF:
+  - media/cv/cv-ru.pdf
+  - media/cv/cv-en.pdf
+
+D8. Contact
+- Email как текст.
+- Copy email button.
+- Social links.
+
+D9. Legal
+- RU и EN версии.
+- Стандартный copyright.
+
+==================================================
+EPIC E. ГАЛЕРЕЯ И ЛАЙТБОКС
+==================================================
+
+E1. Галерея
+- Thumbs + lazy loading.
+- Full не грузятся заранее.
+
+E2. Лайтбокс
+Функции:
+- Open click
+- Prev/Next (buttons + arrows)
+- Close (ESC, button, bg click)
+- Mobile swipe
+- Indicator: n / total
+- Caption
+
+Источник данных:
+- assets/data/projects/{slug}.{lang}.json
+  - thumb
+  - full
+  - caption
+  - alt
+
+==================================================
+EPIC F. EMAIL UX
+==================================================
+
+F1. Copy email
+- navigator.clipboard API.
+- Fallback.
+- Feedback "Copied".
+
+==================================================
+EPIC G. ПРОИЗВОДИТЕЛЬНОСТЬ И ОГРАНИЧЕНИЯ
+==================================================
+
+G1. Ограничения
+- Без CMS.
+- Без JS-фреймворков.
+- Без внешних шрифтов.
+- Без CDN.
+
+G2. Метрики
+- Lighthouse ≥ 90 (desktop).
+- LCP ≤ 2.5s.
+
+==================================================
+EPIC H. АНАЛИТИКА
+==================================================
+
+H1. Pageviews
+- Cloudflare Web Analytics.
+- Без cookies.
+
+H2. Events (best-effort)
+- download_cv
+- copy_email
+- click_social
+
+==================================================
+EPIC I. ДОКУМЕНТАЦИЯ
+==================================================
+
+I1. README
+- Как добавить проект.
+- Как обновить Home.
+- Как добавить EN.
+
+I2. AGENTS.md
+- Правила структуры.
+- Ограничения.
+- Медиа-стандарты.
+
+==================================================
+DEFINITION OF DONE
+==================================================
+
+- / редиректит на сохранённый язык или /ru/.
+- EN stub без 404.
+- URL стабильны.
+- Лайтбокс: все сценарии работают.
+- Email без mailto.
+- Analytics без cookies.
+- Performance цели достигнуты.
+- Документация присутствует.
