@@ -33,7 +33,6 @@ Build a fast, minimal, static portfolio website.
 - One large hero block:
   - full width
   - fixed height (or responsive)
-  - currently: solid red background
 
 ## Future (not MVP)
 - Replace hero with random image grid

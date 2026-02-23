@@ -1,0 +1,16 @@
+{
+  "slug": "pixel-izh",
+  "title": "Pixel Izh",
+  "year": 2020,
+  "type": "photo",
+  "description": "Translation in progress",
+  "items": [
+    {
+      "thumb": "/media/pixel-izh/thumbs/01.webp",
+      "full": "/media/pixel-izh/full/01.webp",
+      "alt": "",
+      "caption": ""
+    }
+  ],
+  "video": null
+}

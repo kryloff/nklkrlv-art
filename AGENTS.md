@@ -42,7 +42,6 @@ Publish directory: site/
 - If image is not available → show solid color block
 
 ### Current MVP requirement
-- Use solid red block as placeholder
 - No grid / no random images in v1
 
 ### Future (NOT NOW)
